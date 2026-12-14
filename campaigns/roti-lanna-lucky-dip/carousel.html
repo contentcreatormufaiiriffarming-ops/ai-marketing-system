@@ -76,6 +76,24 @@ body{background:#111;font-family:Poppins,sans-serif;color:var(--cream)}
 .cta{position:absolute;top:1045px;left:72px;right:72px;text-align:left}
 .cta .serif{font-size:62px;color:var(--gold);line-height:1}
 .cta p{font-size:28px;font-weight:500;margin-top:10px}
+
+/* cover v2 */
+.cover .kick2{position:absolute;left:72px;bottom:455px;z-index:5}
+.cover h1{bottom:205px !important;font-size:136px !important}
+.cover .sub{bottom:140px !important;font-size:30px !important}
+.ps5card{position:absolute;top:545px;right:72px;width:470px;z-index:5;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.ps5card .im{height:208px !important}
+.ps5card .pill{position:absolute;top:16px;right:16px;background:var(--gold);color:#2b0b09;font-weight:700;letter-spacing:.2em;font-size:17px;padding:8px 14px 8px 18px;border-radius:30px}
+.tracker .grid{top:420px}
+.tracker .tile .im{height:150px}
+/* surprise */
+.surprise{text-align:center}
+.surprise .bun{position:absolute;top:150px;left:50%;transform:translateX(-50%);width:820px;height:560px;background-size:cover;background-position:center;
+  -webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+.surprise .k{position:absolute;top:740px;left:0;right:0}
+.surprise h2{position:absolute;top:790px;left:60px;right:60px;font-size:120px;line-height:.98}
+.surprise p{position:absolute;top:1060px;left:120px;right:120px;font-size:30px;font-weight:500;line-height:1.45}
+.surprise p b{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -84,6 +102,7 @@ body{background:#111;font-family:Poppins,sans-serif;color:var(--cream)}
 // ====== EDIT THIS BLOCK EACH UPDATE ======
 const UPDATED = "14 December 2026";
 const P = "assets/prizes/", W = "assets/winners/";
+// hide:true = never show how many of this prize have been given out
 const PRIZES = [
   {id:"ps5",    name:"PS5 + GTA 6",       total:1,  won:0},
   {id:"asus",   name:"ASUS ProArt",       total:1,  won:1},
@@ -91,9 +110,9 @@ const PRIZES = [
   {id:"ornata", name:"Razer Ornata V3",   total:1,  won:0},
   {id:"kraken", name:"Razer Kraken V4",   total:1,  won:1},
   {id:"cash",   name:"Cash $50",          total:4,  won:1},
-  {id:"v10pct", name:"10% off voucher",   total:5,  won:0},
-  {id:"v10",    name:"$10 off voucher",   total:20, won:1},
-  {id:"v5",     name:"$5 off voucher",    total:20, won:8},
+  {id:"v10pct", name:"10% off voucher",   total:5,  won:0, hide:true},
+  {id:"v10",    name:"$10 off voucher",   total:20, won:1, hide:true},
+  {id:"v5",     name:"$5 off voucher",    total:20, won:8, hide:true},
 ];
 const BIG_WINS = [ // one slide each
   {img:"switch.jpg",   prize:"Nintendo Switch", tag:"CLAIMED", pos:"center 32%", line:"Our first big one out of the box."},
@@ -101,35 +120,36 @@ const BIG_WINS = [ // one slide each
   {img:"kraken.jpg",   prize:"Razer Kraken V4", tag:"CLAIMED", pos:"center 45%", line:"Gaming headset? Gone home with a family."},
   {img:"cash50-1.jpg", prize:"Cash $50",        tag:"1 OF 4",  pos:"center 48%", line:"Three more $50 notes still in the box."},
 ];
-const VOUCHERS = [
-  ["v10-1.jpg","$10 OFF","center 42%"],["v5-1.jpg","$5 OFF","center 45%"],["v5-2.jpg","$5 OFF","center 25%"],
-  ["v5-3.jpg","$5 OFF","center 45%"],["v5-4.jpg","$5 OFF","center 35%"],["v5-5.jpg","$5 OFF","center 30%"],
-  ["v5-6.jpg","$5 OFF","center 62%"],["v5-7.jpg","$5 OFF","center 55%"],["v5-8.jpg","$5 OFF","center 50%"],
+const THANKS = [ // [photo, crop position] for the thank-you wall
+  ["v10-1.jpg","center 42%"],["v5-1.jpg","center 45%"],["v5-2.jpg","center 25%"],
+  ["v5-3.jpg","center 45%"],["v5-4.jpg","center 35%"],["v5-5.jpg","center 30%"],
+  ["v5-6.jpg","center 62%"],["v5-7.jpg","center 55%"],["v5-8.jpg","center 50%"],
 ];
 // =========================================
 
-const TOTAL = PRIZES.reduce((a,p)=>a+p.total,0), WON = PRIZES.reduce((a,p)=>a+p.won,0), LEFT = TOTAL-WON;
-const N = 4 + BIG_WINS.length; let n = 0;
+const N = 5 + BIG_WINS.length; let n = 0;
 const hdr = () => `<div class="top"><img src="${P}logo.png"><div class="kicker">School Holiday<br>Lucky Dip</div></div>`;
 const foot = (l) => `<div class="foot"><span>${l}</span><span class="pager">${++n} / ${N}</span></div>`;
 const tile = (p) => { const left=p.total-p.won, gone=left===0;
+  const cnt = gone ? 'All gone' : p.hide ? 'Still available' : `${left} of ${p.total} left`;
   return `<div class="tile ${gone?'gone':''}"><div class="im" style="background-image:url(${P}${p.id}.png)"></div>
   ${gone?'<div class="stamp">CLAIMED</div>':''}
   <div class="meta"><div class="nm"><span>${p.name}</span></div>
-  <div class="cnt">${gone?'All gone':`${left} of ${p.total} left`}</div>
-  <div class="mbar"><i style="width:${left/p.total*100}%"></i></div></div></div>`; };
+  <div class="cnt">${cnt}</div>
+  ${p.hide?'':`<div class="mbar"><i style="width:${left/p.total*100}%"></i></div>`}</div></div>`; };
 
 let h = "";
 // 1 cover
 h += `<section class="slide cover"><div class="photo" style="background-image:url(${W}asus.jpg);background-position:center 38%"></div><div class="shade"></div>${hdr()}
-<h1 class="serif">${WON} winners.<br><span class="it">${LEFT} prizes to go.</span></h1>
-<div class="sub">Here's what's gone — and what's <b>still in the box.</b></div>
+<div class="tile ps5card"><div class="im" style="background-image:url(${P}ps5.png)"></div><div class="pill">STILL INSIDE</div>
+<div class="meta"><div class="nm"><span>PS5 + GTA 6</span></div><div class="cnt">Not won yet</div></div></div>
+<div class="kicker kick2">Update as of ${UPDATED}</div>
+<h1 class="serif">The PS5 is<br><span class="it">still inside.</span></h1>
+<div class="sub">Here's what's been won so far — and what's <b>still up for grabs.</b></div>
 ${foot('<span class="swipe">Winners update · Swipe →</span>')}</section>`;
 // 2 tracker
 h += `<section class="slide tracker">${hdr()}
 <h2 class="serif">What's gone.<br><span class="it">What's left.</span></h2>
-<div class="meter"><div class="row"><span>${WON} claimed</span><span style="color:var(--gold)">${LEFT} of ${TOTAL} still up for grabs</span></div>
-<div class="bar"><i style="width:${LEFT/TOTAL*100}%"></i></div></div>
 <div class="grid">${PRIZES.map(tile).join("")}</div>
 ${foot('Updated ' + UPDATED)}</section>`;
 // big wins
@@ -138,23 +158,27 @@ BIG_WINS.forEach(b => {
   <div class="badge">${b.tag}</div><div class="kicker k">Won so far</div>
   <h2 class="serif">${b.prize}</h2><div class="ln">${b.line}</div>${foot('Roti Lanna Bakery')}</section>`;
 });
-// vouchers
-const v5 = PRIZES.find(p=>p.id==="v5"), v10 = PRIZES.find(p=>p.id==="v10");
+// thank you wall
 h += `<section class="slide wall">${hdr()}
-<h2 class="serif">Everyone wins.<br><span class="it">Literally.</span></h2>
-<div class="ln">${v5.won+v10.won} vouchers out so far — every draw takes something home.</div>
-<div class="wgrid">${VOUCHERS.map(v=>`<div style="background-image:url(${W}${v[0]});background-position:${v[2]}"><span>${v[1]}</span></div>`).join("")}</div>
+<h2 class="serif">Thank you for<br><span class="it">all the love.</span></h2>
+<div class="ln">To everyone who came by and drew from the box — thank you.</div>
+<div class="wgrid">${THANKS.map(v=>`<div style="background-image:url(${W}${v[0]});background-position:${v[1]}"></div>`).join("")}</div>
 ${foot('Roti Lanna Bakery')}</section>`;
 // still in the box
-const byId = id => PRIZES.find(p=>p.id===id);
 const bigLeft = PRIZES.filter(p=>p.total===1 && p.won===0);
 const smallLeft = PRIZES.filter(p=>p.total>1 && p.won<p.total);
 h += `<section class="slide left">${hdr()}
 <h2 class="serif">Still in<br><span class="it">the box.</span></h2>
 <div class="big">${bigLeft.map(tile).join("")}</div>
 <div class="small">${smallLeft.map(tile).join("")}</div>
-<div class="cta"><div class="serif">Spend $50 &amp; above</div><p>and draw from the lucky dip box. Every draw wins.</p><div class="kicker" style="margin-top:26px">Ends 31 December · Don't miss the big ones</div></div>
+<div class="cta"><div class="serif">Spend $50 &amp; above</div><p>and draw from the lucky dip box.</p><div class="kicker" style="margin-top:26px">Ends 31 December · The PS5 is still inside</div></div>
 ${foot('1 – 31 December 2026')}</section>`;
+// last surprise teaser
+h += `<section class="slide surprise">${hdr()}<div class="bun" style="background-image:url(${P}bun.png)"></div>
+<div class="kicker k">One more thing</div>
+<h2 class="serif">One last surprise<br><span class="it">for everyone.</span></h2>
+<p>Coming towards the end of December.<br><b>Stay tuned.</b></p>
+${foot('Roti Lanna Bakery')}</section>`;
 
 document.getElementById("root").innerHTML = h;
 </script>
