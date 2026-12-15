@@ -2,98 +2,88 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Roti Lanna – Lucky Dip Winners Update</title>
+<title>Roti Lanna Lucky Dip Winners Update</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#4a1411; --bg2:#2b0b09; --cream:#f4ebdd; --gold:#eab36b; --muted:#c9a99a; --line:rgba(244,235,221,.18);
-}
+:root{--bg:#4a1411;--bg2:#2b0b09;--cream:#f4ebdd;--gold:#eab36b;--muted:#d6bcae}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#111;font-family:Poppins,sans-serif;color:var(--cream)}
 .slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 auto 40px;
-  background:radial-gradient(120% 80% at 70% 20%,#5d1a15 0%,var(--bg) 45%,var(--bg2) 100%);}
+  display:flex;flex-direction:column;align-items:center;text-align:center;padding:72px 72px 88px;
+  background:radial-gradient(120% 80% at 50% 15%,#5d1a15 0%,var(--bg) 45%,var(--bg2) 100%)}
+.slide>*{position:relative;z-index:2}
 .serif{font-family:"DM Serif Display",serif;font-weight:400;letter-spacing:-.01em}
 .it{font-style:italic;color:var(--gold)}
-.kicker{font-size:19px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
-.top{position:absolute;top:56px;left:72px;right:72px;display:flex;justify-content:space-between;align-items:center;z-index:5}
-.top img{width:92px;height:92px;border-radius:50%}
-.top .kicker{text-align:right;line-height:1.7}
-.foot{position:absolute;left:72px;right:72px;bottom:52px;display:flex;justify-content:space-between;
-  border-top:1px solid var(--line);padding-top:22px;font-size:17px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;z-index:5}
-.pager{color:var(--muted)}
+.tag{font-size:18px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);
+  border:2px solid rgba(234,179,107,.55);border-radius:40px;padding:10px 26px}
+.kick{font-size:22px;font-weight:600;color:var(--gold);letter-spacing:.02em}
+.sub{font-size:28px;font-weight:500;line-height:1.4;color:var(--cream)}
+.sub b{color:var(--gold)}
+.grow{flex:1}
 
-/* cover */
-.cover .photo{position:absolute;inset:0;background-size:cover;background-position:center 30%}
-.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,11,9,.55) 0%,rgba(43,11,9,.05) 22%,rgba(43,11,9,.25) 45%,rgba(43,11,9,.94) 68%,var(--bg2) 100%)}
-.cover h1{position:absolute;left:72px;right:72px;bottom:250px;font-size:150px;line-height:.92}
-.cover .sub{position:absolute;left:72px;bottom:150px;font-size:34px;font-weight:500}
-.cover .sub b{color:var(--gold)}
-.swipe{color:var(--gold)}
-
-/* tracker */
-.tracker h2{position:absolute;top:180px;left:72px;font-size:96px;line-height:.95}
-.meter{position:absolute;top:400px;left:72px;right:72px}
-.meter .row{display:flex;justify-content:space-between;font-size:22px;font-weight:600;margin-bottom:12px;letter-spacing:.04em}
-.bar{height:14px;border-radius:9px;background:rgba(244,235,221,.15);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--gold);border-radius:9px}
-.grid{position:absolute;top:490px;left:72px;right:72px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.tile{background:var(--cream);border-radius:16px;overflow:hidden;color:#2b0b09;position:relative}
-.tile .im{height:136px;background-size:cover;background-position:center}
+.tile{background:var(--cream);border-radius:18px;overflow:hidden;color:#2b0b09;position:relative;text-align:left}
+.tile .im{aspect-ratio:317/140;background-size:cover;background-position:center}
 .tile .meta{padding:12px 16px 14px}
-.tile .nm{font-size:19px;font-weight:600;display:flex;justify-content:space-between}
-.tile .cnt{font-size:16px;font-weight:500;color:#7a3b30;margin-top:4px}
+.tile .nm{font-size:19px;font-weight:600}
+.tile .cnt{font-size:16px;font-weight:500;color:#7a3b30;margin-top:3px}
 .tile .mbar{height:6px;border-radius:4px;background:#e2d3c1;margin-top:8px;overflow:hidden}
 .tile .mbar i{display:block;height:100%;background:#a8432f}
 .tile.gone .im{filter:grayscale(1) brightness(.55)}
 .tile.gone .nm,.tile.gone .cnt{color:#8f7d72}
-.stamp{position:absolute;top:44px;left:50%;transform:translateX(-50%) rotate(-8deg);border:4px solid var(--gold);color:var(--gold);
-  font-weight:700;letter-spacing:.22em;font-size:22px;padding:6px 16px 6px 20px;border-radius:8px;background:rgba(43,11,9,.55)}
+.stamp{position:absolute;top:26%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);border:4px solid var(--gold);color:var(--gold);
+  font-weight:700;letter-spacing:.16em;font-size:21px;padding:6px 14px 6px 18px;border-radius:8px;background:rgba(43,11,9,.55)}
+
+/* cover */
+.cover .photo{position:absolute;left:0;right:0;top:0;height:900px;background-size:cover;z-index:0}
+.cover .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(43,11,9,.65) 0%,rgba(43,11,9,.1) 18%,rgba(43,11,9,.15) 34%,rgba(43,11,9,.85) 52%,var(--bg2) 66%)}
+.cover{background:radial-gradient(60% 38% at 50% 36%,#7a2a20 0%,rgba(74,20,17,0) 100%),radial-gradient(120% 80% at 50% 15%,#5d1a15 0%,var(--bg) 45%,var(--bg2) 100%)}
+.ps5card{width:760px;box-shadow:0 30px 70px rgba(0,0,0,.5);overflow:visible}
+.ps5card .im{border-radius:18px 18px 0 0}
+.ps5card .meta{display:flex;justify-content:space-between;align-items:center;padding:16px 22px}
+.ps5card .nm{font-size:24px}
+.ps5card .cnt{font-size:18px;margin:0}
+.pill{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:var(--gold);color:#2b0b09;font-weight:700;
+  letter-spacing:.14em;font-size:18px;padding:10px 24px;border-radius:30px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.cover .kick{margin-top:64px}
+.cover h1{font-size:132px;line-height:.95;margin-top:14px}
+.cover .sub{margin-top:26px}
+.swipe{font-size:22px;font-weight:600;color:var(--gold)}
+
+/* tracker */
+.slide h2{font-size:96px;line-height:.98}
+.tracker h2{margin-top:48px}
+.grid{width:100%;margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 
 /* winner */
-.win .frame{position:absolute;top:180px;left:72px;right:72px;height:820px;border-radius:24px;background-size:cover;overflow:hidden}
-.win .badge{position:absolute;top:208px;right:100px;background:var(--gold);color:#2b0b09;font-weight:700;letter-spacing:.24em;font-size:19px;padding:12px 20px 12px 24px;border-radius:40px;z-index:4}
-.win .k{position:absolute;top:1036px;left:72px}
-.win h2{position:absolute;top:1072px;left:72px;right:72px;font-size:100px;line-height:1}
-.win .ln{position:absolute;top:1186px;left:72px;font-size:24px;color:var(--muted)}
+.win .frame{width:100%;flex:1;margin-top:40px;border-radius:24px;background-size:cover;position:relative}
+.win .badge{position:absolute;top:24px;right:24px;background:var(--gold);color:#2b0b09;font-weight:700;letter-spacing:.14em;font-size:19px;padding:12px 22px;border-radius:40px}
+.win h2{font-size:92px;margin-top:36px}
+.win .sub{margin-top:16px;color:var(--muted);font-size:26px}
 
-/* voucher wall */
-.wall h2{position:absolute;top:176px;left:72px;font-size:92px;line-height:.95}
-.wall .ln{position:absolute;top:378px;left:72px;font-size:25px;color:var(--muted)}
-.wgrid{position:absolute;top:440px;left:72px;right:72px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.wgrid div{height:236px;border-radius:14px;background-size:cover;position:relative}
-.wgrid span{position:absolute;left:10px;bottom:10px;background:var(--bg2);color:var(--gold);font-weight:700;font-size:17px;padding:5px 12px;border-radius:20px}
+/* thank you wall */
+.wall h2{margin-top:0}
+.wall .sub{margin-top:20px;color:var(--muted);font-size:26px}
+.wgrid{width:100%;margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.wgrid div{height:236px;border-radius:16px;background-size:cover}
 
-/* left */
-.left h2{position:absolute;top:176px;left:72px;font-size:104px;line-height:.95}
-.big{position:absolute;top:430px;left:72px;right:72px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.big .tile .im{height:250px}
-.big .tile .nm{font-size:24px}
-.small{position:absolute;top:800px;left:72px;right:72px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.small .tile .im{height:96px}
-.small .tile .nm{font-size:16px}
-.small .tile .cnt{font-size:15px}
-.cta{position:absolute;top:1045px;left:72px;right:72px;text-align:left}
-.cta .serif{font-size:62px;color:var(--gold);line-height:1}
-.cta p{font-size:28px;font-weight:500;margin-top:10px}
+/* still in the box */
+.left h2{margin-top:44px}
+.big{width:600px;margin-top:44px}
+.big .nm{font-size:24px}
+.small{width:100%;margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.small .nm{font-size:16px}
+.small .cnt{font-size:15px}
+.cta .serif{font-size:64px;color:var(--gold);line-height:1}
+.cta .sub{margin-top:10px}
+.cta .kick{margin-top:22px;color:var(--cream)}
 
-/* cover v2 */
-.cover .kick2{position:absolute;left:72px;bottom:455px;z-index:5}
-.cover h1{bottom:205px !important;font-size:136px !important}
-.cover .sub{bottom:140px !important;font-size:30px !important}
-.ps5card{position:absolute;top:545px;right:72px;width:470px;z-index:5;box-shadow:0 30px 60px rgba(0,0,0,.45)}
-.ps5card .im{height:208px !important}
-.ps5card .pill{position:absolute;top:16px;right:16px;background:var(--gold);color:#2b0b09;font-weight:700;letter-spacing:.2em;font-size:17px;padding:8px 14px 8px 18px;border-radius:30px}
-.tracker .grid{top:420px}
-.tracker .tile .im{height:150px}
 /* surprise */
-.surprise{text-align:center}
-.surprise .bun{position:absolute;top:150px;left:50%;transform:translateX(-50%);width:820px;height:560px;background-size:cover;background-position:center;
+.surprise .bun{width:820px;height:560px;background-size:cover;background-position:center;
   -webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
-.surprise .k{position:absolute;top:740px;left:0;right:0}
-.surprise h2{position:absolute;top:790px;left:60px;right:60px;font-size:120px;line-height:.98}
-.surprise p{position:absolute;top:1060px;left:120px;right:120px;font-size:30px;font-weight:500;line-height:1.45}
-.surprise p b{color:var(--gold)}
+.surprise .kick{margin-top:10px}
+.surprise h2{font-size:116px;margin-top:18px}
+.surprise .sub{margin-top:30px;font-size:30px}
 </style>
 </head>
 <body>
@@ -115,9 +105,9 @@ const PRIZES = [
   {id:"v5",     name:"$5 off voucher",    total:20, won:8, hide:true},
 ];
 const BIG_WINS = [ // one slide each
-  {img:"ornata.jpg",   prize:"Razer Ornata V3", tag:"JUST CLAIMED", pos:"center 45%", line:"Our latest big win. Fresh out of the box."},
-  {img:"switch.jpg",   prize:"Nintendo Switch", tag:"CLAIMED", pos:"center 32%", line:"Our first big one out of the box."},
-  {img:"asus.jpg",     prize:"ASUS ProArt",     tag:"CLAIMED", pos:"center 40%", line:"A pro-grade display, won with a bread run."},
+  {img:"ornata-clean.jpg",   prize:"Razer Ornata V3", tag:"JUST CLAIMED", pos:"center 45%", line:"Our latest big win. Fresh out of the box."},
+  {img:"switch-clean.jpg",   prize:"Nintendo Switch", tag:"CLAIMED", pos:"center 32%", line:"Our first big one out of the box."},
+  {img:"asus-clean.jpg",     prize:"ASUS ProArt",     tag:"CLAIMED", pos:"center 40%", line:"A pro-grade display, won with a bread run."},
   {img:"kraken.jpg",   prize:"Razer Kraken V4", tag:"CLAIMED", pos:"center 45%", line:"Gaming headset? Gone home with a family."},
   {img:"cash50-1.jpg", prize:"Cash $50",        tag:"2 OF 4",  pos:"center 48%", line:"Two winners so far. Two more $50 notes still in the box."},
 ];
@@ -128,58 +118,52 @@ const THANKS = [ // [photo, crop position] for the thank-you wall
 ];
 // =========================================
 
-const N = 5 + BIG_WINS.length; let n = 0;
-const hdr = () => `<div class="top"><img src="${P}logo.png"><div class="kicker">School Holiday<br>Lucky Dip</div></div>`;
-const foot = (l) => `<div class="foot"><span>${l}</span><span class="pager">${++n} / ${N}</span></div>`;
+const T = `<div class="tag">School Holiday Lucky Dip</div>`;
 const tile = (p) => { const left=p.total-p.won, gone=left===0;
   const cnt = gone ? 'All gone' : p.hide ? 'Still available' : `${left} of ${p.total} left`;
   return `<div class="tile ${gone?'gone':''}"><div class="im" style="background-image:url(${P}${p.id}.png)"></div>
   ${gone?'<div class="stamp">CLAIMED</div>':''}
-  <div class="meta"><div class="nm"><span>${p.name}</span></div>
-  <div class="cnt">${cnt}</div>
-  ${p.hide?'':`<div class="mbar"><i style="width:${left/p.total*100}%"></i></div>`}</div></div>`; };
+  <div class="meta"><div class="nm">${p.name}</div><div class="cnt">${cnt}</div>
+  ${p.hide||gone?'':`<div class="mbar"><i style="width:${left/p.total*100}%"></i></div>`}</div></div>`; };
 
 let h = "";
 // 1 cover
-h += `<section class="slide cover"><div class="photo" style="background-image:url(${W}asus.jpg);background-position:center 38%"></div><div class="shade"></div>${hdr()}
-<div class="tile ps5card"><div class="im" style="background-image:url(${P}ps5.png)"></div><div class="pill">STILL INSIDE</div>
-<div class="meta"><div class="nm"><span>PS5 + GTA 6</span></div><div class="cnt">Not won yet</div></div></div>
-<div class="kicker kick2">Update as of ${UPDATED}</div>
+h += `<section class="slide cover">${T}<div class="grow"></div>
+<div class="tile ps5card"><div class="pill">STILL INSIDE</div><div class="im" style="background-image:url(${P}ps5.png)"></div>
+<div class="meta"><div class="nm">PS5 + GTA 6</div><div class="cnt">Not won yet</div></div></div>
+<div class="kick">Update as of ${UPDATED}</div>
 <h1 class="serif">The PS5 is<br><span class="it">still inside.</span></h1>
-<div class="sub">Here's what's been won so far — and what's <b>still up for grabs.</b></div>
-${foot('<span class="swipe">Winners update · Swipe →</span>')}</section>`;
+<div class="sub">Here's what's been won so far,<br>and what's <b>still up for grabs.</b></div>
+<div class="grow"></div><div class="swipe">Swipe to see the winners →</div></section>`;
 // 2 tracker
-h += `<section class="slide tracker">${hdr()}
+h += `<section class="slide tracker">${T}
 <h2 class="serif">What's gone.<br><span class="it">What's left.</span></h2>
 <div class="grid">${PRIZES.map(tile).join("")}</div>
-${foot('Updated ' + UPDATED)}</section>`;
+<div class="grow"></div><div class="kick">Updated ${UPDATED}</div></section>`;
 // big wins
 BIG_WINS.forEach(b => {
-  h += `<section class="slide win">${hdr()}<div class="frame" style="background-image:url(${W}${b.img});background-position:${b.pos}"></div>
-  <div class="badge">${b.tag}</div><div class="kicker k">Won so far</div>
-  <h2 class="serif">${b.prize}</h2><div class="ln">${b.line}</div>${foot('Roti Lanna Bakery')}</section>`;
+  h += `<section class="slide win">${T}<div class="frame" style="background-image:url(${W}${b.img});background-position:${b.pos}"><div class="badge">${b.tag}</div></div>
+  <h2 class="serif">${b.prize}</h2><div class="sub">${b.line}</div></section>`;
 });
 // thank you wall
-h += `<section class="slide wall">${hdr()}
+h += `<section class="slide wall">${T}<div class="grow"></div>
 <h2 class="serif">Thank you for<br><span class="it">all the love.</span></h2>
-<div class="ln">To everyone who came by and drew from the box — thank you.</div>
-<div class="wgrid">${THANKS.map(v=>`<div style="background-image:url(${W}${v[0]});background-position:${v[1]}"></div>`).join("")}</div>
-${foot('Roti Lanna Bakery')}</section>`;
+<div class="sub">To everyone who came by and drew from the box, thank you.</div>
+<div class="wgrid">${THANKS.map(v=>`<div style="background-image:url(${W}${v[0]});background-position:${v[1]}"></div>`).join("")}</div><div class="grow"></div></section>`;
 // still in the box
 const bigLeft = PRIZES.filter(p=>p.total===1 && p.won===0);
 const smallLeft = PRIZES.filter(p=>p.total>1 && p.won<p.total);
-h += `<section class="slide left">${hdr()}
+h += `<section class="slide left">${T}
 <h2 class="serif">Still in<br><span class="it">the box.</span></h2>
-<div class="big" style="grid-template-columns:${bigLeft.length>1?"1fr 1fr":"1fr"}">${bigLeft.map(tile).join("")}</div>
+<div class="big" style="${bigLeft.length>1?'width:100%;display:grid;grid-template-columns:1fr 1fr;gap:22px':''}">${bigLeft.map(tile).join("")}</div>
 <div class="small">${smallLeft.map(tile).join("")}</div>
-<div class="cta"><div class="serif">Spend $50 &amp; above</div><p>and draw from the lucky dip box.</p><div class="kicker" style="margin-top:26px">Ends 31 December · The PS5 is still inside</div></div>
-${foot('1 – 31 December 2026')}</section>`;
+<div class="grow"></div>
+<div class="cta"><div class="serif">Spend $50 &amp; above</div><div class="sub">and draw from the lucky dip box.</div><div class="kick">Ends 31 December. The PS5 is still inside.</div></div></section>`;
 // last surprise teaser
-h += `<section class="slide surprise">${hdr()}<div class="bun" style="background-image:url(${P}bun.png)"></div>
-<div class="kicker k">One more thing</div>
+h += `<section class="slide surprise">${T}<div class="grow"></div><div class="bun" style="background-image:url(${P}bun.png)"></div>
+<div class="kick">One more thing</div>
 <h2 class="serif">One last surprise<br><span class="it">for everyone.</span></h2>
-<p>Coming towards the end of December.<br><b>Stay tuned.</b></p>
-${foot('Roti Lanna Bakery')}</section>`;
+<div class="sub">Coming towards the end of December.<br><b>Stay tuned.</b></div><div class="grow"></div></section>`;
 
 document.getElementById("root").innerHTML = h;
 </script>
