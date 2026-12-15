@@ -100,25 +100,26 @@ body{background:#111;font-family:Poppins,sans-serif;color:var(--cream)}
 <div id="root"></div>
 <script>
 // ====== EDIT THIS BLOCK EACH UPDATE ======
-const UPDATED = "14 December 2026";
+const UPDATED = "15 December 2026";
 const P = "assets/prizes/", W = "assets/winners/";
 // hide:true = never show how many of this prize have been given out
 const PRIZES = [
   {id:"ps5",    name:"PS5 + GTA 6",       total:1,  won:0},
   {id:"asus",   name:"ASUS ProArt",       total:1,  won:1},
   {id:"switch", name:"Nintendo Switch",   total:1,  won:1},
-  {id:"ornata", name:"Razer Ornata V3",   total:1,  won:0},
+  {id:"ornata", name:"Razer Ornata V3",   total:1,  won:1},
   {id:"kraken", name:"Razer Kraken V4",   total:1,  won:1},
-  {id:"cash",   name:"Cash $50",          total:4,  won:1},
+  {id:"cash",   name:"Cash $50",          total:4,  won:2},
   {id:"v10pct", name:"10% off voucher",   total:5,  won:0, hide:true},
   {id:"v10",    name:"$10 off voucher",   total:20, won:1, hide:true},
   {id:"v5",     name:"$5 off voucher",    total:20, won:8, hide:true},
 ];
 const BIG_WINS = [ // one slide each
+  {img:"ornata.jpg",   prize:"Razer Ornata V3", tag:"JUST CLAIMED", pos:"center 45%", line:"Our latest big win. Fresh out of the box."},
   {img:"switch.jpg",   prize:"Nintendo Switch", tag:"CLAIMED", pos:"center 32%", line:"Our first big one out of the box."},
   {img:"asus.jpg",     prize:"ASUS ProArt",     tag:"CLAIMED", pos:"center 40%", line:"A pro-grade display, won with a bread run."},
   {img:"kraken.jpg",   prize:"Razer Kraken V4", tag:"CLAIMED", pos:"center 45%", line:"Gaming headset? Gone home with a family."},
-  {img:"cash50-1.jpg", prize:"Cash $50",        tag:"1 OF 4",  pos:"center 48%", line:"Three more $50 notes still in the box."},
+  {img:"cash50-1.jpg", prize:"Cash $50",        tag:"2 OF 4",  pos:"center 48%", line:"Two winners so far. Two more $50 notes still in the box."},
 ];
 const THANKS = [ // [photo, crop position] for the thank-you wall
   ["v10-1.jpg","center 42%"],["v5-1.jpg","center 45%"],["v5-2.jpg","center 25%"],
@@ -169,7 +170,7 @@ const bigLeft = PRIZES.filter(p=>p.total===1 && p.won===0);
 const smallLeft = PRIZES.filter(p=>p.total>1 && p.won<p.total);
 h += `<section class="slide left">${hdr()}
 <h2 class="serif">Still in<br><span class="it">the box.</span></h2>
-<div class="big">${bigLeft.map(tile).join("")}</div>
+<div class="big" style="grid-template-columns:${bigLeft.length>1?"1fr 1fr":"1fr"}">${bigLeft.map(tile).join("")}</div>
 <div class="small">${smallLeft.map(tile).join("")}</div>
 <div class="cta"><div class="serif">Spend $50 &amp; above</div><p>and draw from the lucky dip box.</p><div class="kicker" style="margin-top:26px">Ends 31 December · The PS5 is still inside</div></div>
 ${foot('1 – 31 December 2026')}</section>`;
